@@ -45,14 +45,14 @@ No. & Komponen & Spesifikasi & Fungsi \\
 \subsubsection{Raspberry Pi}
 \label{sec:raspberry-pi}
 
-Pada sistem monitoring mesin cutting, unit pengolah utama menggunakan Raspberry Pi 5. Perangkat ini membaca data dari konverter RTD serta modul masukan analog melalui Modbus RTU, mengolah nilai sensor, menampilkan aplikasi HMI, menyimpan data riwayat di SQLite, mengendalikan alarm, dan mengirimkannya ke server \citep{raspberrypi}.
+Pada sistem monitoring mesin cutting, unit pengolah utama menggunakan Raspberry Pi 5 yang ditunjukkan pada Gambar~\ref{fig:draft-3-2}. Perangkat ini membaca data dari konverter RTD serta modul masukan analog melalui Modbus RTU, mengolah nilai sensor, menampilkan aplikasi HMI, menyimpan data riwayat di SQLite, mengendalikan alarm, dan mengirimkannya ke server \citep{raspberrypi}.
 
 \GambarLaporan{assets/gambar/gambar-4-02.png}{Raspberry Pi}{fig:draft-3-2}{}
 
 \Needspace{3cm}
 \subsubsection{Touch Display 7 Inci}
 
-Touch Display 7 inci dihubungkan melalui antarmuka DSI dan menjadi media interaksi langsung pengguna dengan HMI. Aplikasi ditampilkan dalam mode layar penuh untuk menyajikan nilai parameter, grafik, status koneksi, dan informasi alarm \citep{touchdisplay}.
+Touch Display 7 inci pada Gambar~\ref{fig:draft-3-3} dihubungkan melalui antarmuka DSI dan menjadi media interaksi langsung pengguna dengan HMI. Aplikasi ditampilkan dalam mode layar penuh untuk menyajikan nilai parameter, grafik, status koneksi, dan informasi alarm \citep{touchdisplay}.
 
 \GambarLaporan{assets/gambar/gambar-4-03.png}{Touch Display 7 Inci}{fig:draft-3-3}{}
 
@@ -89,7 +89,7 @@ Transduser pada Gambar~\ref{fig:draft-3-5} merupakan jenis keluaran 4--20 mA den
 \Needspace{3cm}
 \subsubsection{Sensor Tekanan SMC ISE30A-01-D}
 
-Sensor tekanan SMC ISE30A-01-D mengukur tekanan udara dengan kode keluaran D yang menyediakan satu keluaran sakelar NPN dan keluaran arus analog. Pada rentang 0--1 MPa (0--10 bar), keluarannya 4--20 mA DC (4 mA untuk 0 MPa dan 20 mA untuk 1 MPa), sedangkan rentang nominal \(-0{,}1\) hingga 1 MPa dapat mencapai 2,4 mA pada tekanan negatif \citep{smcise30a}.
+Sensor tekanan SMC ISE30A-01-D pada Gambar~\ref{fig:draft-3-6} mengukur tekanan udara dengan kode keluaran D yang menyediakan satu keluaran sakelar NPN dan keluaran arus analog. Pada rentang 0--1 MPa (0--10 bar), keluarannya 4--20 mA DC (4 mA untuk 0 MPa dan 20 mA untuk 1 MPa), sedangkan rentang nominal \(-0{,}1\) hingga 1 MPa dapat mencapai 2,4 mA pada tekanan negatif \citep{smcise30a}.
 
 Keluaran arus dihubungkan ke kanal masukan arus Waveshare dan dikonversi memakai \(P=(I_{\mathrm{out}}-4)/16\) dengan \(I_{\mathrm{out}}\) dalam mA dan \(P\) dalam MPa. Keluaran sakelar NPN yang bersifat diskret tidak digunakan untuk pembacaan tekanan kontinu.
 
@@ -103,7 +103,7 @@ Keluaran arus dihubungkan ke kanal masukan arus Waveshare dan dikonversi memakai
 \Needspace{3cm}
 \subsubsection{Sensor Aliran SMC PFMB7202-06-C}
 
-Sensor aliran SMC PFMB7202-06-C memiliki rentang ukur nominal 20--2000 L/min dengan satu keluaran sakelar NPN dan keluaran tegangan analog 1--5 VDC. Karakteristik tegangannya mengacu pada 1 V untuk 0 L/min dan 5 V untuk 2000 L/min, serta sekitar 1,04 V pada batas ukur nominal 20 L/min \citep{smcpfmb}.
+Sensor aliran SMC PFMB7202-06-C pada Gambar~\ref{fig:draft-3-7} memiliki rentang ukur nominal 20--2000 L/min dengan satu keluaran sakelar NPN dan keluaran tegangan analog 1--5 VDC. Karakteristik tegangannya mengacu pada 1 V untuk 0 L/min dan 5 V untuk 2000 L/min, serta sekitar 1,04 V pada batas ukur nominal 20 L/min \citep{smcpfmb}.
 
 Keluaran tegangan masuk ke kanal tegangan Waveshare dan dikonversi melalui \(Q=(V_{\mathrm{out}}-1)\times 500\), dengan \(V_{\mathrm{out}}\) dalam volt dan \(Q\) dalam L/min. Nilai laju aliran ini dipakai pada HMI untuk mendeteksi awal/akhir siklus dan menyusun ringkasan aliran per siklus.
 
@@ -117,7 +117,7 @@ Keluaran tegangan masuk ke kanal tegangan Waveshare dan dikonversi melalui \(Q=(
 \Needspace{3cm}
 \subsubsection{Waveshare Modbus RTU Analog Input 8CH}
 
-Modul Waveshare Modbus RTU Analog Input 8CH menggunakan \textit{slave ID} 2 dan menerima sinyal arus 4--20 mA DC maupun tegangan 0--5 VDC dan 1--5 VDC \citep{waveshare}. Kanal untuk transduser arus 4--20 mA dan sensor tekanan diatur sebagai masukan arus, sedangkan kanal transduser 0--5 V dan sensor aliran diatur sebagai masukan tegangan. Posisi jumper dan rentang konversi di aplikasi harus selaras dengan sinyal tiap sensor.
+Modul Waveshare Modbus RTU Analog Input 8CH pada Gambar~\ref{fig:draft-3-8} menggunakan \textit{slave ID} 2 dan menerima sinyal arus 4--20 mA DC maupun tegangan 0--5 VDC dan 1--5 VDC \citep{waveshare}. Kanal untuk transduser arus 4--20 mA dan sensor tekanan diatur sebagai masukan arus, sedangkan kanal transduser 0--5 V dan sensor aliran diatur sebagai masukan tegangan. Posisi jumper dan rentang konversi di aplikasi harus selaras dengan sinyal tiap sensor.
 
 \par\nopagebreak[3]
 \begin{figure}[H]
@@ -129,14 +129,14 @@ Modul Waveshare Modbus RTU Analog Input 8CH menggunakan \textit{slave ID} 2 dan 
 \Needspace{3cm}
 \subsubsection{Konverter Waveshare USB--RS485}
 
-Satu konverter Waveshare USB--RS485 menghubungkan port USB Raspberry Pi ke jalur RS485 yang melayani konverter RTD (\textit{slave ID} 1) dan modul masukan analog Waveshare (\textit{slave ID} 2). Aplikasi memilih perangkat yang dibaca melalui alamat \textit{slave ID} dan nomor register masing-masing.
+Satu konverter Waveshare USB--RS485 pada Gambar~\ref{fig:draft-3-9} menghubungkan port USB Raspberry Pi ke jalur RS485 yang melayani konverter RTD (\textit{slave ID} 1) dan modul masukan analog Waveshare (\textit{slave ID} 2). Aplikasi memilih perangkat yang dibaca melalui alamat \textit{slave ID} dan nomor register masing-masing.
 
 \GambarLaporan{assets/gambar/gambar-4-09.jpg}{Konverter Waveshare USB--RS485}{fig:draft-3-9}{}
 
 \Needspace{3cm}
 \subsubsection{Catu Daya 5 VDC dan 24 VDC}
 
-Catu daya 5 VDC disediakan khusus untuk Raspberry Pi, sedangkan catu daya 24 VDC memasok perangkat pengukuran, konverter, dan buzzer sesuai susunan sistem.
+Catu daya 5 VDC disediakan khusus untuk Raspberry Pi, sedangkan catu daya 24 VDC memasok perangkat pengukuran, konverter, dan buzzer sesuai susunan sistem. Kedua catu daya tersebut ditunjukkan pada Gambar~\ref{fig:draft-3-10}.
 
 \par\nopagebreak[3]
 \begin{figure}[H]
@@ -155,7 +155,7 @@ Catu daya 5 VDC disediakan khusus untuk Raspberry Pi, sedangkan catu daya 24 VDC
 \Needspace{3cm}
 \subsubsection{Pembaca RFID, Modul Relay, dan Buzzer 24 VDC}
 
-Pembaca RFID USB menerima identitas kartu teknisi sebagai masukan penanganan peringatan, lalu aplikasi mencocokkan kartu tersebut sebelum mengendalikan buzzer. Modul relay berfungsi sebagai sakelar yang dikendalikan pin GPIO Raspberry Pi untuk menyambungkan atau memutus suplai 24 VDC ke buzzer sesuai polaritas modul. Buzzer 24 VDC menjadi keluaran peringatan suara untuk melengkapi tampilan alarm pada HMI.
+Pembaca RFID USB pada Gambar~\ref{fig:draft-3-11} menerima identitas kartu teknisi sebagai masukan penanganan peringatan, lalu aplikasi mencocokkan kartu tersebut sebelum mengendalikan buzzer. Modul relay pada Gambar~\ref{fig:modul-relay} berfungsi sebagai sakelar yang dikendalikan pin GPIO Raspberry Pi untuk menyambungkan atau memutus suplai 24 VDC ke buzzer sesuai polaritas modul. Buzzer 24 VDC pada Gambar~\ref{fig:buzzer-24v} menjadi keluaran peringatan suara untuk melengkapi tampilan alarm pada HMI.
 
 \GambarLaporan{assets/gambar/gambar-4-11-rfid.jpg}{Pembaca RFID}{fig:draft-3-11}{}
 
@@ -222,7 +222,7 @@ Rekaman ditandai terkirim setelah mendapat status \textit{accepted} atau \textit
 
 Evaluasi sistem mesin cutting meninjau kesesuaian fungsi mulai dari pembacaan sensor, tampilan HMI, penyimpanan histori lokal, alarm dan RFID, komunikasi MQTT, hingga dashboard server sesuai dokumentasi pekerjaan yang dirangkum pada Tabel~\ref{tab:draft-3-2}. Pengukuran akurasi metrologi, latensi terukur, dan keandalan jangka panjang berada di luar cakupan laporan. Kotak kontrol dan isinya ditunjukkan pada Gambar~\ref{fig:draft-3-13}.
 
-\Needspace{4cm}
+\Needspace{2.8cm}
 \begin{longtblr}[caption={Ringkasan hasil pengujian fungsional monitoring mesin cutting},label={tab:draft-3-2}]{colspec={Q[0.4,l] X[1.4,l] X[2,l] X[2,l]}, rowhead=1, cells={valign=t}, row{1}={font=\bfseries,bg=gray!15}, colsep=3pt}
 No. & Fungsi yang diuji & Kriteria keberhasilan & Hasil yang dilaporkan \\
 1 & Pembacaan sensor & Pembacaan sesuai kanal dan konfigurasi sensor. & Parameter terbaca dan ditampilkan pada HMI. \\
@@ -265,7 +265,7 @@ No. & Fungsi yang diuji & Kriteria keberhasilan & Hasil yang dilaporkan \\
   \end{minipage}}\par
 }
 
-\Needspace{8.5cm}
+\Needspace{3cm}
 \subsubsection{Tampilan dan Fungsi HMI}
 
 \CuplikanAntarmuka{7.2cm}{assets/gambar/cutting-hmi-monitoring.png}
@@ -280,7 +280,7 @@ No. & Fungsi yang diuji & Kriteria keberhasilan & Hasil yang dilaporkan \\
   {Tab pengaturan identitas mesin dan batas alarm pada HMI}{fig:cutting-hmi-setting}
   {Tab pengaturan pada Gambar~\ref{fig:cutting-hmi-setting} memuat identitas mesin dan batas alarm untuk tiap parameter. Tab ini juga menyediakan pengujian alarm dan pengelolaan kartu RFID teknisi.}
 
-\Needspace{8.5cm}
+\Needspace{3cm}
 \subsubsection{Tampilan dan Fungsi Dashboard Server}
 
 \CuplikanAntarmuka{4.7cm}{assets/gambar/cutting-web-ringkasan.png}
@@ -463,7 +463,7 @@ Bagian ini menjelaskan alur program pada Raspberry Pi dan server dashboard panel
 
 Tabel~\ref{tab:panel-parameter} merangkum parameter yang dibaca dan diolah oleh program dari meter PM2120 dan sensor THM30MD.
 
-\Needspace{4cm}
+\Needspace{2.8cm}
 \begin{longtblr}[caption={Parameter pada program monitoring panel},label={tab:panel-parameter}]{colspec={X[1.5,l] X[1.5,l] X[2,l]},rowhead=1,cells={valign=t},row{1}={font=\bfseries,bg=gray!15},colsep=3pt,rowsep=1.5pt}
 Kelompok & Besaran dan satuan & Sumber atau pengolahan \\
 Tegangan & R--S, S--T, T--R dan R--N, S--N, T--N; V & Register PM2120, disertai nilai rata-rata \\
@@ -482,7 +482,7 @@ Program di Raspberry Pi mengirim permintaan Modbus RTU melalui UART pada port se
 
 Setiap permintaan memakai fungsi Modbus 03 (\textit{read holding register}) disertai slave ID, alamat awal, jumlah register, dan CRC16. Data pecahan 32 bit disusun berurutan secara big-endian sesuai Tabel~\ref{tab:panel-register}.
 
-\Needspace{4cm}
+\Needspace{2.8cm}
 \begin{longtblr}[caption={Pemetaan awal register dalam program panel},label={tab:panel-register}]{colspec={X[2,l] Q[0.8,l] Q[0.8,l] X[1.4,l]},rowhead=1,cells={valign=t},row{1}={font=\bfseries,bg=gray!15},colsep=3pt}
 Blok pembacaan & Alamat awal & Jumlah register & Representasi pada program \\
 Arus PM2120 & 2999 & 12 & Pecahan 32 bit \\
@@ -515,21 +515,11 @@ Data pengukuran dikirim dalam format JSON ke topik \texttt{panel/}\textit{device
 
 Dari arah sebaliknya, server mengirim perintah konfigurasi panel, perubahan batas, acknowledgement, mute, uji buzzer, serta pendaftaran dan sinkronisasi kartu RFID. Pada contoh perintah perubahan batas (\texttt{command: threshold}) untuk \texttt{panel\_id} 1 (Gambar~\ref{fig:panel-mqtt-perintah}), waktu pengiriman dicatat dalam format \textit{Unix epoch} dan nilai batas pada objek \texttt{data} menggantikan konfigurasi awal node pada Tabel~\ref{tab:panel-batas} (misalnya \texttt{unbal\_v\_max} 5,0\% dan \texttt{pf\_lead\_min} 0,95 sesuai pengaturan di server). Pengiriman data panel hanya berjalan saat koneksi MQTT aktif; sampel ketika jaringan putus belum disimpan ke antrean lokal untuk dikirim ulang.
 
-\begingroup
-\setlength{\BatasTinggiGambar}{0.65\textheight}
-\GambarLaporan{assets/gambar/panel-19-mqtt-data.png}{Contoh pengiriman data pengukuran panel melalui MQTT}{fig:panel-mqtt-data}{}
-\endgroup
-
-\begingroup
-\setlength{\BatasTinggiGambar}{0.58\textheight}
-\GambarLaporan{assets/gambar/panel-20-mqtt-perintah.png}{Contoh pesan perintah dari server melalui MQTT}{fig:panel-mqtt-perintah}{}
-\endgroup
-
 \subsubsection{Evaluasi alarm pada Raspberry Pi}
 
 Raspberry Pi membandingkan data pengukuran dengan batas pada Tabel~\ref{tab:panel-batas}. Untuk tegangan, program mengutamakan fasa--netral jika tersedia, dan beralih ke antar-fasa jika tidak ada. Pemeriksaan aktif apabila nilai batas bernilai positif.
 
-\Needspace{4cm}
+\Needspace{2.8cm}
 \begin{longtblr}[caption={Batas parameter awal panel},label={tab:panel-batas}]{colspec={X[2,l] X[1.3,l] X[1.7,l]},rowhead=1,cells={valign=t},row{1}={font=\bfseries,bg=gray!15},colsep=3pt}
 Parameter & Nilai konfigurasi & Keterangan \\
 Tegangan fasa--netral & 198--242 V & Batas bawah dan atas \\
@@ -544,6 +534,30 @@ Faktor daya lagging dan leading & 0,80 dan 0,90 & Batas pada evaluator node \\
 
 Jika batas terlampaui, buzzer berbunyi dan LED menyala merah, sedangkan kondisi normal ditandai LED hijau. Setelah acknowledgement, buzzer dimatikan dan LED merah berkedip lambat selama alarm masih aktif. Pemetaan pin pada program menggunakan BCM 18 untuk buzzer, BCM 16 (merah) dan 24 (hijau) untuk LED, serta BCM 20 dan 21 untuk masukan Wiegand.
 
+
+\begingroup
+\setlength{\BatasTinggiGambar}{7.3cm}
+\setlength{\intextsep}{3pt}
+\setlength{\topsep}{0pt}
+\setlength{\partopsep}{0pt}
+\captionsetup[figure]{skip=6pt}
+\begin{figure}[H]
+\RuangDokumentasi{assets/gambar/panel-19-mqtt-data.png}{Contoh pengiriman data pengukuran panel melalui MQTT}
+\caption{Contoh pengiriman data pengukuran panel melalui MQTT}\label{fig:panel-mqtt-data}
+\end{figure}
+\endgroup
+
+\begingroup
+\setlength{\BatasTinggiGambar}{6.2cm}
+\setlength{\intextsep}{3pt}
+\setlength{\topsep}{0pt}
+\setlength{\partopsep}{0pt}
+\captionsetup[figure]{skip=6pt}
+\begin{figure}[H]
+\RuangDokumentasi{assets/gambar/panel-20-mqtt-perintah.png}{Contoh pesan perintah dari server melalui MQTT}
+\caption{Contoh pesan perintah dari server melalui MQTT}\label{fig:panel-mqtt-perintah}
+\end{figure}
+\endgroup
 \subsubsection{RFID Wiegand dan penanganan peringatan}
 
 Pembaca Wiegand mengirim pulsa D0 dan D1 yang disusun aplikasi menjadi frame 26 atau 32 bit. Saat kartu terdaftar terbaca, Raspberry Pi langsung meredam buzzer tanpa menunggu balasan server, lalu mengirim konfirmasi penanganan ke server untuk panel aktif pada node tersebut. Pada mode pendaftaran kartu (Gambar~\ref{fig:panel-enroll}), server menerima ID kartu yang ditempelkan, menyimpan nama pemegangnya, dan mengirim pembaruan daftar kartu ke node.
@@ -602,7 +616,7 @@ Di antarmuka web, rekap tersebut ditampilkan pada halaman \textit{Summary} (Gamb
 
 Sistem monitoring panel sudah dipasang pada satu Raspberry Pi untuk empat panel di Power Room menggunakan modul MAX3485 pada bus RS485, sebagaimana dirangkum pada Tabel~\ref{tab:panel-evaluasi} dan Gambar~\ref{fig:panel-power-room}. Pada pengujian langsung di Power Room, hasil pembacaan yang ditampilkan sudah sesuai dengan alat ukur di panel dan tidak ditemukan kendala teknis pada pemasangan; hanya saja akses ke area panel harus didampingi teknisi sehingga waktu pengerjaan dan pengujian di lapangan tidak dapat dilakukan secara fleksibel.
 
-\Needspace{4cm}
+\Needspace{2.8cm}
 \begin{longtblr}[caption={Cakupan evaluasi sistem monitoring panel},label={tab:panel-evaluasi}]{colspec={X[1.4,l] X[1.8,l] X[1.8,l]},rowhead=1,cells={valign=t},row{1}={font=\bfseries,bg=gray!15},colsep=3pt}
 Aspek & Dasar evaluasi & Uraian \\
 Pemasangan & Penerapan di Power Room & Satu Raspberry Pi melayani empat panel melalui modul MAX3485 pada bus RS485 \\
@@ -616,10 +630,10 @@ Dari penelusuran kode node dan server, masih ada beberapa bagian yang perlu dise
 
 Di sisi autentikasi dan ketahanan data, alur server masih memproses konfirmasi alarm tanpa menghentikan kartu yang tidak terdaftar, berbeda dari pemeriksaan di node. Terdapat pula perbedaan batas faktor daya leading antara konfigurasi node (0,90) dengan nilai bawaan server (0,95). Selain itu, node belum memiliki antrean lokal sehingga sampel saat koneksi MQTT terputus belum tersimpan untuk dikirim ulang.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
   \centering
-  \includegraphics[trim={160bp 580bp 160bp 410bp},clip,height=5.2cm]{assets/gambar/panel-14-power-room.jpg}\hspace{0.35cm}%
-  \includegraphics[trim={230bp 620bp 108bp 325bp},clip,height=5.2cm]{assets/gambar/panel-14-power-room-interior.jpg}
+  \includegraphics[trim={160bp 580bp 160bp 410bp},clip,height=4.5cm]{assets/gambar/panel-14-power-room.jpg}\hspace{0.35cm}%
+  \includegraphics[trim={230bp 620bp 108bp 325bp},clip,height=4.5cm]{assets/gambar/panel-14-power-room-interior.jpg}
   \caption{Implementasi perangkat monitoring pada panel yang berada di power room}
   \label{fig:panel-power-room}
 \end{figure}

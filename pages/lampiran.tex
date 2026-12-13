@@ -1,8 +1,8 @@
 \begingroup
-% Satu halaman per lampiran dokumentasi; ruang gambar memakai area halaman.
-\setlength{\TinggiRuangGambar}{8.5cm}
-\setlength{\BatasTinggiGambar}{9cm}
-% Nomor lampiran terpisah dari nomor bab; biodata memakai 15.1, 15.2, dst.
+% Lampiran dokumentasi mengalir sesuai ruang yang tersedia pada halaman.
+\setlength{\TinggiRuangGambar}{2cm}
+\setlength{\BatasTinggiGambar}{12cm}
+% Nomor lampiran terpisah dari nomor bab; subbagian biodata mengikuti nomor lampirannya.
 \setcounter{section}{0}
 \renewcommand{\thesection}{\arabic{section}}
 \renewcommand{\theHsection}{lampiran.\arabic{section}}
@@ -15,119 +15,193 @@
 
 \begin{center}{\FontJudulHalaman\bfseries LAMPIRAN\par}\end{center}
 
-\section{Tampak luar kotak kontrol mesin cutting}\phantomsection\label{lamp:1}
 
+% Foto dan keterangannya dijaga pada halaman yang sama.
+\newcommand{\LampiranFoto}[3]{%
+  \par\addvspace{6pt}\nointerlineskip
+  \hbox{\begin{minipage}[t]{\linewidth}
+    #3
+    \section{#1}\phantomsection\label{#2}
+  \end{minipage}}\par
+}
+\titleformat{\section}{\centering\FontJudulSubbab\bfseries}{Lampiran \thesection.}{0.5em}{}
+
+\LampiranFoto{Tampak luar kotak kontrol mesin cutting}{lamp:1}{
 \RuangDokumentasi{assets/gambar/cutting-implementation-exterior.png}{Tampak luar kotak kontrol mesin cutting}
+}
 
-\clearpage
-
-\section{Susunan perangkat di dalam kotak kontrol mesin cutting}\phantomsection\label{lamp:2}
-
+\LampiranFoto{Susunan perangkat di dalam kotak kontrol mesin cutting}{lamp:2}{
 \RuangDokumentasi{assets/gambar/cutting-implementation-interior.png}{Susunan perangkat di dalam kotak kontrol mesin cutting}
+}
 
-\clearpage
-
-\section{Dokumentasi sensor PT100 dan konverter RTD--RS485}\phantomsection\label{lamp:3}
-
-\begin{center}\includegraphics[width=.45\linewidth,height=5cm,keepaspectratio]{assets/gambar/gambar-4-04-pt100.png}\hfill\includegraphics[width=.45\linewidth,height=5cm,keepaspectratio]{assets/gambar/gambar-4-04-konverter.png}\end{center}
-
-\clearpage
-
-\section{Dokumentasi perangkat pengukuran arus tiga fasa}\phantomsection\label{lamp:4}
-
-\RuangDokumentasi{assets/gambar/gambar-4-05.jpg}{Dokumentasi perangkat pengukuran arus tiga fasa}
-
-\clearpage
-
-\section{Dokumentasi sensor tekanan SMC ISE30A-01-D}\phantomsection\label{lamp:5}
-
-\RuangDokumentasi{assets/gambar/gambar-4-06.png}{Dokumentasi sensor tekanan SMC ISE30A-01-D}
-
-\clearpage
-
-\section{Dokumentasi sensor aliran SMC PFMB7202-06-C}\phantomsection\label{lamp:6}
-
-\RuangDokumentasi{assets/gambar/gambar-4-07.png}{Dokumentasi sensor aliran SMC PFMB7202-06-C}
-
-\clearpage
-
-\section{Dokumentasi modul masukan analog Waveshare dan konverter Waveshare USB--RS485}\phantomsection\label{lamp:7}
-
-\begin{center}\includegraphics[width=.45\linewidth,height=5cm,keepaspectratio]{assets/gambar/gambar-4-08.jpg}\hfill\includegraphics[width=.45\linewidth,height=5cm,keepaspectratio]{assets/gambar/gambar-4-09.jpg}\end{center}
-
-\clearpage
-
-\section{Dokumentasi HMI pada Touch Display 7 inci}\phantomsection\label{lamp:8}
-
+\LampiranFoto{Dokumentasi HMI pada Touch Display 7 inci}{lamp:8}{
 \RuangDokumentasi{assets/gambar/cutting-hmi-installed.png}{Dokumentasi HMI pada Touch Display 7 inci}
+}
 
-\clearpage
-
-\section{Dokumentasi dashboard server sistem monitoring}\phantomsection\label{lamp:9}
-
+\LampiranFoto{Dokumentasi dashboard server sistem monitoring}{lamp:9}{
 \RuangDokumentasi{assets/gambar/cutting-web-ringkasan.png}{Dokumentasi dashboard server sistem monitoring}
+}
+
+\LampiranFoto{Proses pemindahan pola jalur PCB dengan laminator}{lamp:transfer-pola-pcb}{
+\begingroup
+\setlength{\BatasTinggiGambar}{11cm}
+\RuangDokumentasi{assets/gambar/lampiran-transfer-pola-pcb.jpg}{Proses pemindahan pola jalur PCB dengan laminator}
+\endgroup
+}
+
+\LampiranFoto{Dokumentasi PCB Untuk Project}{lamp:pola-jalur-pcb}{
+\begingroup
+\setlength{\BatasTinggiGambar}{12cm}
+\RuangDokumentasi{assets/gambar/lampiran-pola-jalur-pcb.jpg}{Dokumentasi PCB Untuk Project}
+\endgroup
+}
+
+\LampiranFoto{Perakitan perangkat monitoring panel}{lamp:perakitan-monitoring-panel}{
+\begingroup
+\setlength{\BatasTinggiGambar}{12cm}
+\RuangDokumentasi{assets/gambar/lampiran-perakitan-monitoring-panel.jpg}{Perakitan perangkat monitoring panel}
+\endgroup
+}
+
+\LampiranFoto{Susunan perangkat monitoring panel selama perakitan}{lamp:susunan-perangkat-panel}{
+\begingroup
+\setlength{\BatasTinggiGambar}{12cm}
+\RuangDokumentasi{assets/gambar/lampiran-susunan-perangkat-panel.jpg}{Susunan perangkat monitoring panel selama perakitan}
+\endgroup
+}
+
+\LampiranFoto{Pemeriksaan kotak kontrol monitoring panel menggunakan kamera termal}{lamp:pemeriksaan-termal-panel}{
+\begingroup
+\setlength{\BatasTinggiGambar}{12cm}
+\RuangDokumentasi{assets/gambar/lampiran-pemeriksaan-termal-panel.jpg}{Pemeriksaan kotak kontrol monitoring panel menggunakan kamera termal}
+\endgroup
+}
+
+\LampiranFoto{Pemeriksaan suhu bagian mesin menggunakan kamera termal}{lamp:pemeriksaan-termal-mesin}{
+\begingroup
+\setlength{\BatasTinggiGambar}{12cm}
+\RuangDokumentasi{assets/gambar/lampiran-pemeriksaan-termal-mesin.jpg}{Pemeriksaan suhu bagian mesin menggunakan kamera termal}
+\endgroup
+}
+
+\LampiranFoto{Pengukuran arus listrik menggunakan clamp meter}{lamp:pengukuran-arus-clamp-meter}{
+\begingroup
+\setlength{\BatasTinggiGambar}{12cm}
+\RuangDokumentasi{assets/gambar/lampiran-pengukuran-arus-clamp-meter.jpg}{Pengukuran arus listrik menggunakan clamp meter}
+\endgroup
+}
+
+\LampiranFoto{Pemotongan material menggunakan gerinda tangan}{lamp:pemotongan-gerinda-tangan}{
+\begingroup
+\setlength{\BatasTinggiGambar}{12cm}
+\RuangDokumentasi{assets/gambar/lampiran-pemotongan-gerinda-tangan.jpg}{Pemotongan material menggunakan gerinda tangan}
+\endgroup
+}
+
+\LampiranFoto{Pengerjaan material menggunakan gerinda tangan}{lamp:pengerjaan-material-gerinda}{
+\begingroup
+\setlength{\BatasTinggiGambar}{12cm}
+\RuangDokumentasi{assets/gambar/lampiran-pengerjaan-material-gerinda.jpg}{Pengerjaan material menggunakan gerinda tangan}
+\endgroup
+}
+
+\LampiranFoto{Pemotongan material menggunakan mesin potong}{lamp:pemotongan-mesin-potong}{
+\begingroup
+\setlength{\BatasTinggiGambar}{12cm}
+\RuangDokumentasi{assets/gambar/lampiran-pemotongan-mesin-potong.jpg}{Pemotongan material menggunakan mesin potong}
+\endgroup
+}
+
+\LampiranFoto{Penyiapan material pada mesin potong}{lamp:penyiapan-material-mesin-potong}{
+\begingroup
+\setlength{\BatasTinggiGambar}{12cm}
+\RuangDokumentasi{assets/gambar/lampiran-penyiapan-material-mesin-potong.jpg}{Penyiapan material pada mesin potong}
+\endgroup
+}
+
+\titleformat{\section}{\FontJudulSubbab\bfseries}{Lampiran \thesection.}{0.5em}{}
+
 
 \clearpage
+\begingroup
+\titleformat{\section}{\centering\FontJudulSubbab\bfseries}{Lampiran \thesection.}{0.5em}{}
+\section{Logbook Kerja Praktek Muhammad Fandy Anggriawan}\phantomsection\label{lamp:13}
+\endgroup
 
-\section{Dokumentasi perangkat alarm dan pembaca RFID}\phantomsection\label{lamp:10}
+% Dua minggu per halaman; judul lampiran hanya di atas pasangan pertama.
+\newcommand{\PasanganLogbookFandy}[2]{%
+  \par\nointerlineskip
+  \hbox{\begin{minipage}[t]{\linewidth}
+    \centering
+    \includegraphics[width=\linewidth,height=0.44\textheight,keepaspectratio]{assets/gambar/logbook-fandy-minggu-#1.png}
+    \par\vspace{8pt}
+    \includegraphics[width=\linewidth,height=0.44\textheight,keepaspectratio]{assets/gambar/logbook-fandy-minggu-#2.png}
+  \end{minipage}}\par
+  \clearpage
+}
 
-\begin{center}\includegraphics[width=.29\linewidth,height=5cm,keepaspectratio]{assets/gambar/gambar-4-11-rfid.jpg}\hfill\includegraphics[width=.29\linewidth,height=5cm,keepaspectratio]{assets/gambar/gambar-relay.jpg}\hfill\includegraphics[width=.29\linewidth,height=5cm,keepaspectratio]{assets/gambar/gambar-4-11-buzzer.jpg}\end{center}
-
-\clearpage
-
-\section{Dokumentasi susunan catu daya sistem monitoring}\phantomsection\label{lamp:11}
-
-\begin{center}\includegraphics[width=.45\linewidth,height=5cm,keepaspectratio]{assets/gambar/gambar-4-10-5v.jpg}\hfill\includegraphics[width=.45\linewidth,height=5cm,keepaspectratio]{assets/gambar/gambar-4-10-24v.jpg}\end{center}
-
-\clearpage
-
-\section{Dokumentasi pengujian fungsional sistem monitoring}\phantomsection\label{lamp:12}
-
-\RuangDokumentasi{assets/lampiran/lampiran-12.png}{Dokumentasi pengujian fungsional sistem monitoring}
-
-\clearpage
-
-\section{Logbook kerja praktik Muhammad Fandy Anggriawan}\phantomsection\label{lamp:13}
-
-Muhammad Fandy Anggriawan (2124500045)
-
-
-
-\noindent\begin{tblr}{colspec={X[1.2,l] X[2,l] X[1.5,l] X[1.4,l]}, rowhead=1, cells={valign=t}, rows={ht=9mm}, row{1}={font=\bfseries,bg=gray!15}, colsep=3pt}
-Tanggal & Kegiatan & Hasil & Paraf pembimbing \\
- &  &  &  \\
- &  &  &  \\
- &  &  &  \\
- &  &  &  \\
- &  &  &  \\
- &  &  &  \\
-\end{tblr}\par
-
+\PasanganLogbookFandy{01}{02}
+\PasanganLogbookFandy{03}{04}
+\PasanganLogbookFandy{05}{06}
+\PasanganLogbookFandy{07}{08}
+\PasanganLogbookFandy{09}{10}
+\PasanganLogbookFandy{11}{12}
+\PasanganLogbookFandy{13}{14}
+\PasanganLogbookFandy{15}{16}
+\PasanganLogbookFandy{17}{18}
+\PasanganLogbookFandy{19}{20}
+\PasanganLogbookFandy{21}{22}
+\PasanganLogbookFandy{23}{24}
 
 \clearpage
+\begingroup
+\titleformat{\section}{\centering\FontJudulSubbab\bfseries}{Lampiran \thesection.}{0.5em}{}
+\section{Logbook Kerja Praktek Muhammad Fadhil Abdillah}\phantomsection\label{lamp:14}
+\endgroup
 
-\section{Logbook kerja praktik Muhammad Fadhil Abdillah}\phantomsection\label{lamp:14}
+% Gambar berukuran penuh; pembagian halaman diseimbangkan agar halaman akhir tidak terlalu kosong.
+\newcommand{\CuplikanLogbookFadhil}[1]{%
+  \par\addvspace{8pt}\nointerlineskip
+  \hbox{\begin{minipage}[t]{\linewidth}
+    \centering
+    \includegraphics[width=\linewidth,height=0.8\textheight,keepaspectratio]{assets/gambar/logbook-fadhil-minggu-#1.jpg}
+  \end{minipage}}\par
+}
 
-Muhammad Fadhil Abdillah (2124500053)
+\CuplikanLogbookFadhil{01}
+\CuplikanLogbookFadhil{02}
+\CuplikanLogbookFadhil{03}
+\CuplikanLogbookFadhil{04}
+\clearpage
 
+\CuplikanLogbookFadhil{05}
+\CuplikanLogbookFadhil{06}
+\CuplikanLogbookFadhil{07}
+\CuplikanLogbookFadhil{09}
+\clearpage
 
+\CuplikanLogbookFadhil{11}
+\CuplikanLogbookFadhil{12}
+\CuplikanLogbookFadhil{14}
+\CuplikanLogbookFadhil{15}
+\clearpage
 
-\noindent\begin{tblr}{colspec={X[1.2,l] X[2,l] X[1.5,l] X[1.4,l]}, rowhead=1, cells={valign=t}, rows={ht=9mm}, row{1}={font=\bfseries,bg=gray!15}, colsep=3pt}
-Tanggal & Kegiatan & Hasil & Paraf pembimbing \\
- &  &  &  \\
- &  &  &  \\
- &  &  &  \\
- &  &  &  \\
- &  &  &  \\
- &  &  &  \\
-\end{tblr}\par
+\CuplikanLogbookFadhil{16}
+\CuplikanLogbookFadhil{17}
+\CuplikanLogbookFadhil{18}
+\CuplikanLogbookFadhil{19}
+\clearpage
 
-
+\CuplikanLogbookFadhil{20}
+\CuplikanLogbookFadhil{21}
+\CuplikanLogbookFadhil{22}
+\CuplikanLogbookFadhil{23}
+\CuplikanLogbookFadhil{24}
 \clearpage
 
 \section{Biodata Muhammad Fandy Anggriawan}\phantomsection\label{lamp:15}
 
-\begin{center}\fbox{\parbox[c][3cm][c]{2.3cm}{\centering Pasfoto}}\end{center}
+\begin{center}\includegraphics[height=3cm,keepaspectratio]{assets/gambar/pasfoto-fandy.png}\end{center}
 
 \subsection{Identitas Diri}
 
@@ -136,25 +210,21 @@ Data & Keterangan \\
 Nama lengkap & Muhammad Fandy Anggriawan \\
 NRP & 2124500045 \\
 Program studi & \JenjangProdi\ \NamaProdi\ \\
-Tempat dan tanggal lahir &  \\
-Alamat email &  \\
-Nomor telepon &  \\
+Tempat dan tanggal lahir & Kediri, 28 Juli 2006 \\
+Alamat email & mfandya28@gmail.com \\
+Nomor telepon & 085231051052 \\
 \end{tblr}\par
 
 
 \subsection{Kegiatan Kemahasiswaan}
 
-\noindent\begin{tblr}{colspec={Q[0.4,l] X[1.4,l] X[2,l] X[2,l]}, rowhead=1, cells={valign=t}, row{1}={font=\bfseries,bg=gray!15}, colsep=3pt}
-No. & Kegiatan & Peran & Tahun \\
-1 &  &  &  \\
-\end{tblr}\par
-
-
-\subsection{Penghargaan yang Pernah Diterima}
-
-\noindent\begin{tblr}{colspec={Q[0.4,l] X[1.4,l] X[2,l] X[2,l]}, rowhead=1, cells={valign=t}, row{1}={font=\bfseries,bg=gray!15}, colsep=3pt}
-No. & Penghargaan & Pemberi & Tahun \\
-1 &  &  &  \\
+\noindent\begin{tblr}{colspec={Q[0.4,l] X[2.2,l] X[1,l] X[1.3,l] X[0.8,l]}, rowhead=1, cells={valign=t}, row{1}={font=\bfseries,bg=gray!15}, colsep=3pt}
+No. & Kegiatan & Peran & Tahun & Tempat \\
+1 & LKMM Pra-TD & Peserta & 2024 & PENS \\
+2 & LKMM TD & Peserta & 2025 & PENS \\
+3 & UKM Roboholic & Peserta & 2024 & PENS \\
+4 & Tim Robot EROS & Anggota & 2025, 2026 & PENS \\
+5 & Lomba UNLIMITED UNDIP kategori Robot Sepak Bola Humanoid & Peserta & 2026 & USM \\
 \end{tblr}\par
 
 
@@ -162,7 +232,7 @@ No. & Penghargaan & Pemberi & Tahun \\
 
 \section{Biodata Muhammad Fadhil Abdillah}\phantomsection\label{lamp:16}
 
-\begin{center}\fbox{\parbox[c][3cm][c]{2.3cm}{\centering Pasfoto}}\end{center}
+\begin{center}\includegraphics[height=3cm,keepaspectratio]{assets/gambar/pasfoto-fadhil.png}\end{center}
 
 \subsection{Identitas Diri}
 
@@ -171,24 +241,20 @@ Data & Keterangan \\
 Nama lengkap & Muhammad Fadhil Abdillah \\
 NRP & 2124500053 \\
 Program studi & \JenjangProdi\ \NamaProdi\ \\
-Tempat dan tanggal lahir &  \\
-Alamat email &  \\
-Nomor telepon &  \\
+Tempat dan tanggal lahir & Pasuruan, 26 Maret 2004 \\
+Alamat email & fadhilabdillah074@gmail.com \\
+Nomor telepon & 089530460126 \\
 \end{tblr}\par
 
 
 \subsection{Kegiatan Kemahasiswaan}
 
-\noindent\begin{tblr}{colspec={Q[0.4,l] X[1.4,l] X[2,l] X[2,l]}, rowhead=1, cells={valign=t}, row{1}={font=\bfseries,bg=gray!15}, colsep=3pt}
-No. & Kegiatan & Peran & Tahun \\
-1 &  &  &  \\
+\noindent\begin{tblr}{colspec={Q[0.4,l] X[2.2,l] X[1,l] X[1.3,l] X[0.8,l]}, rowhead=1, cells={valign=t}, row{1}={font=\bfseries,bg=gray!15}, colsep=3pt}
+No. & Kegiatan & Peran & Tahun & Tempat \\
+1 & LKMM Pra-TD & Peserta & 2024 & PENS \\
+2 & LKMM TD & Peserta & 2025 & PENS \\
+3 & Tim Robot EILERO & Anggota & 2025 & PENS \\
 \end{tblr}\par
 
 
-\subsection{Penghargaan yang Pernah Diterima}
-
-\noindent\begin{tblr}{colspec={Q[0.4,l] X[1.4,l] X[2,l] X[2,l]}, rowhead=1, cells={valign=t}, row{1}={font=\bfseries,bg=gray!15}, colsep=3pt}
-No. & Penghargaan & Pemberi & Tahun \\
-1 &  &  &  \\
-\end{tblr}\par
 \endgroup
