@@ -40,11 +40,18 @@
 \noindent
 \begin{minipage}[t]{0.46\textwidth}
   \centering
-  {\FontPengesahanIsi Dosen Pembimbing\par}
+  % Potongan lembar asli ditumpuk hanya pada kolom Dosen Pembimbing.
+  {\FontPengesahanIsi
+    \makebox[0pt][c]{%
+      \raisebox{\dimexpr 0.8\baselineskip-\height\relax}[0pt][0pt]{%
+        \includegraphics[height=3.2cm]{assets/gambar/ttd-dosen-pembimbing.jpeg}%
+      }%
+    }\makebox[0pt][c]{\phantom{Dosen Pembimbing}}\par}
   \vspace{1.2cm}
-  {\bfseries\FontPengesahanIsi \NamaPembimbing}\par
+  {\bfseries\FontPengesahanIsi
+    \phantom{\parbox[t]{\linewidth}{\centering\NamaPembimbing}}}\par
   \vspace{0.15cm}
-  {\FontPengesahanIsi NIP. \NIPPembimbing\par}
+  {\FontPengesahanIsi \phantom{NIP. \NIPPembimbing}\par}
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.46\textwidth}

@@ -46,8 +46,13 @@
 \end{minipage}\hfill
 \begin{minipage}[t]{0.46\textwidth}
   \centering\FontPengesahanIsi
-  Pembimbing Lapangan\par
+  % Potongan lembar asli memuat jabatan, tanda tangan, dan nama pembimbing.
+  \makebox[0pt][c]{%
+    \raisebox{\dimexpr 0.8\baselineskip-\height\relax}[0pt][0pt]{%
+      \includegraphics[height=3.05cm]{assets/gambar/ttd-pembimbing-lapangan.png}%
+    }%
+  }\makebox[0pt][c]{\phantom{Pembimbing Lapangan}}\par
   \vspace{2cm}
-  {\bfseries\NamaPembimbingLapangan\par}
+  {\bfseries\phantom{\NamaPembimbingLapangan}\par}
 \end{minipage}
 \thispagestyle{empty} % tanpa nomor halaman (Pasal 4.2.2 no. 4b)
