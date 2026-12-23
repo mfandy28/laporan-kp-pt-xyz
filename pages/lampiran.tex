@@ -16,108 +16,41 @@
 \begin{center}{\FontJudulHalaman\bfseries LAMPIRAN\par}\end{center}
 
 
-% Foto dan keterangannya dijaga pada halaman yang sama.
-\newcommand{\LampiranFoto}[3]{%
-  \par\addvspace{6pt}\nointerlineskip
+% Dua foto per halaman; tiga foto terakhir dikelompokkan agar tidak tersisa satu.
+\newcommand{\FotoLampiranRingkas}[4]{%
+  \par\nointerlineskip
   \hbox{\begin{minipage}[t]{\linewidth}
-    #3
+    \centering
+    \includegraphics[width=.94\linewidth,height=#4,keepaspectratio]{#3}\par
     \section{#1}\phantomsection\label{#2}
-  \end{minipage}}\par
+  \end{minipage}}\par\addvspace{6pt}
 }
 \titleformat{\section}{\centering\FontJudulSubbab\bfseries}{Lampiran \thesection.}{0.5em}{}
-
-\LampiranFoto{Tampak luar kotak kontrol mesin cutting}{lamp:1}{
-\RuangDokumentasi{assets/gambar/cutting-implementation-exterior-privasi.png}{Tampak luar kotak kontrol mesin cutting}
-}
-
-\LampiranFoto{Susunan perangkat di dalam kotak kontrol mesin cutting}{lamp:2}{
-\RuangDokumentasi{assets/gambar/cutting-implementation-interior.png}{Susunan perangkat di dalam kotak kontrol mesin cutting}
-}
-
-\LampiranFoto{Dokumentasi HMI pada Touch Display 7 inci}{lamp:8}{
-\RuangDokumentasi{assets/gambar/cutting-hmi-installed-privasi.png}{Dokumentasi HMI pada Touch Display 7 inci}
-}
-
-\LampiranFoto{Dokumentasi dashboard server sistem monitoring}{lamp:9}{
-\RuangDokumentasi{assets/gambar/cutting-web-ringkasan.png}{Dokumentasi dashboard server sistem monitoring}
-}
-
-\LampiranFoto{Proses pemindahan pola jalur PCB dengan laminator}{lamp:transfer-pola-pcb}{
-\begingroup
-\setlength{\BatasTinggiGambar}{11cm}
-\RuangDokumentasi{assets/gambar/lampiran-transfer-pola-pcb-privasi.png}{Proses pemindahan pola jalur PCB dengan laminator}
-\endgroup
-}
-
-\LampiranFoto{Dokumentasi PCB Untuk Project}{lamp:pola-jalur-pcb}{
-\begingroup
-\setlength{\BatasTinggiGambar}{12cm}
-\RuangDokumentasi{assets/gambar/lampiran-pola-jalur-pcb.jpg}{Dokumentasi PCB Untuk Project}
-\endgroup
-}
-
-\LampiranFoto{Perakitan perangkat monitoring panel}{lamp:perakitan-monitoring-panel}{
-\begingroup
-\setlength{\BatasTinggiGambar}{12cm}
-\RuangDokumentasi{assets/gambar/lampiran-perakitan-monitoring-panel-privasi.png}{Perakitan perangkat monitoring panel}
-\endgroup
-}
-
-\LampiranFoto{Susunan perangkat monitoring panel selama perakitan}{lamp:susunan-perangkat-panel}{
-\begingroup
-\setlength{\BatasTinggiGambar}{12cm}
-\RuangDokumentasi{assets/gambar/lampiran-susunan-perangkat-panel.jpg}{Susunan perangkat monitoring panel selama perakitan}
-\endgroup
-}
-
-\LampiranFoto{Pemeriksaan kotak kontrol monitoring panel menggunakan kamera termal}{lamp:pemeriksaan-termal-panel}{
-\begingroup
-\setlength{\BatasTinggiGambar}{12cm}
-\RuangDokumentasi{assets/gambar/lampiran-pemeriksaan-termal-panel-privasi.png}{Pemeriksaan kotak kontrol monitoring panel menggunakan kamera termal}
-\endgroup
-}
-
-\LampiranFoto{Pemeriksaan suhu bagian mesin menggunakan kamera termal}{lamp:pemeriksaan-termal-mesin}{
-\begingroup
-\setlength{\BatasTinggiGambar}{12cm}
-\RuangDokumentasi{assets/gambar/lampiran-pemeriksaan-termal-mesin-privasi.png}{Pemeriksaan suhu bagian mesin menggunakan kamera termal}
-\endgroup
-}
-
-\LampiranFoto{Pengukuran arus listrik menggunakan clamp meter}{lamp:pengukuran-arus-clamp-meter}{
-\begingroup
-\setlength{\BatasTinggiGambar}{12cm}
-\RuangDokumentasi{assets/gambar/lampiran-pengukuran-arus-clamp-meter-privasi.png}{Pengukuran arus listrik menggunakan clamp meter}
-\endgroup
-}
-
-\LampiranFoto{Pemotongan material menggunakan gerinda tangan}{lamp:pemotongan-gerinda-tangan}{
-\begingroup
-\setlength{\BatasTinggiGambar}{12cm}
-\RuangDokumentasi{assets/gambar/lampiran-pemotongan-gerinda-tangan-privasi.png}{Pemotongan material menggunakan gerinda tangan}
-\endgroup
-}
-
-\LampiranFoto{Pengerjaan material menggunakan gerinda tangan}{lamp:pengerjaan-material-gerinda}{
-\begingroup
-\setlength{\BatasTinggiGambar}{12cm}
-\RuangDokumentasi{assets/gambar/lampiran-pengerjaan-material-gerinda-privasi.png}{Pengerjaan material menggunakan gerinda tangan}
-\endgroup
-}
-
-\LampiranFoto{Pemotongan material menggunakan mesin potong}{lamp:pemotongan-mesin-potong}{
-\begingroup
-\setlength{\BatasTinggiGambar}{12cm}
-\RuangDokumentasi{assets/gambar/lampiran-pemotongan-mesin-potong-privasi.png}{Pemotongan material menggunakan mesin potong}
-\endgroup
-}
-
-\LampiranFoto{Penyiapan material pada mesin potong}{lamp:penyiapan-material-mesin-potong}{
-\begingroup
-\setlength{\BatasTinggiGambar}{12cm}
-\RuangDokumentasi{assets/gambar/lampiran-penyiapan-material-mesin-potong-privasi.png}{Penyiapan material pada mesin potong}
-\endgroup
-}
+\titlespacing*{\section}{0pt}{4pt}{3pt}
+% Ruang khusus halaman pembuka agar judul tidak menempel pada foto.
+\vspace{8pt}
+\FotoLampiranRingkas{Tampak luar kotak kontrol mesin cutting}{lamp:1}{assets/gambar/cutting-implementation-exterior-privasi.png}{6.0cm}
+\vspace{6pt}
+\FotoLampiranRingkas{Susunan perangkat di dalam kotak kontrol mesin cutting}{lamp:2}{assets/gambar/cutting-implementation-interior.png}{6.0cm}
+\clearpage
+\FotoLampiranRingkas{Dokumentasi HMI pada Touch Display 7 inci}{lamp:8}{assets/gambar/cutting-hmi-installed-privasi.png}{6.0cm}
+\FotoLampiranRingkas{Dokumentasi dashboard server sistem monitoring}{lamp:9}{assets/gambar/cutting-web-ringkasan.png}{6.0cm}
+\clearpage
+\FotoLampiranRingkas{Proses pemindahan pola jalur PCB dengan laminator}{lamp:transfer-pola-pcb}{assets/gambar/lampiran-transfer-pola-pcb-privasi.png}{6.0cm}
+\FotoLampiranRingkas{Dokumentasi PCB Untuk Project}{lamp:pola-jalur-pcb}{assets/gambar/lampiran-pola-jalur-pcb.jpg}{6.0cm}
+\clearpage
+\FotoLampiranRingkas{Perakitan perangkat monitoring panel}{lamp:perakitan-monitoring-panel}{assets/gambar/lampiran-perakitan-monitoring-panel-privasi.png}{6.0cm}
+\FotoLampiranRingkas{Susunan perangkat monitoring panel selama perakitan}{lamp:susunan-perangkat-panel}{assets/gambar/lampiran-susunan-perangkat-panel.jpg}{6.0cm}
+\clearpage
+\FotoLampiranRingkas{Pemeriksaan kotak kontrol monitoring panel menggunakan kamera termal}{lamp:pemeriksaan-termal-panel}{assets/gambar/lampiran-pemeriksaan-termal-panel-privasi.png}{6.0cm}
+\FotoLampiranRingkas{Pemeriksaan suhu bagian mesin menggunakan kamera termal}{lamp:pemeriksaan-termal-mesin}{assets/gambar/lampiran-pemeriksaan-termal-mesin-privasi.png}{6.0cm}
+\clearpage
+\FotoLampiranRingkas{Pengukuran arus listrik menggunakan clamp meter}{lamp:pengukuran-arus-clamp-meter}{assets/gambar/lampiran-pengukuran-arus-clamp-meter-privasi.png}{6.0cm}
+\FotoLampiranRingkas{Pemotongan material menggunakan gerinda tangan}{lamp:pemotongan-gerinda-tangan}{assets/gambar/lampiran-pemotongan-gerinda-tangan-privasi.png}{6.0cm}
+\clearpage
+\FotoLampiranRingkas{Pengerjaan material menggunakan gerinda tangan}{lamp:pengerjaan-material-gerinda}{assets/gambar/lampiran-pengerjaan-material-gerinda-privasi.png}{3.9cm}
+\FotoLampiranRingkas{Pemotongan material menggunakan mesin potong}{lamp:pemotongan-mesin-potong}{assets/gambar/lampiran-pemotongan-mesin-potong-privasi.png}{3.9cm}
+\FotoLampiranRingkas{Penyiapan material pada mesin potong}{lamp:penyiapan-material-mesin-potong}{assets/gambar/lampiran-penyiapan-material-mesin-potong-privasi.png}{3.9cm}
 
 \titleformat{\section}{\FontJudulSubbab\bfseries}{Lampiran \thesection.}{0.5em}{}
 

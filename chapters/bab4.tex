@@ -21,9 +21,12 @@ Integrasi perangkat disesuaikan dengan karakteristik masing-masing sensor \citep
 
 Gambar~\ref{fig:draft-3-1} menunjukkan alur pembacaan sensor pada mesin cutting. Satu konverter Waveshare USB--RS485 menghubungkan Raspberry Pi dengan konverter RTD--RS485 (\textit{slave ID} 1) dan modul Waveshare Modbus RTU Analog Input 8CH (\textit{slave ID} 2) pada jalur RS485 yang sama. Tiga transduser arus satu fasa menghasilkan sinyal 4--20 mA DC atau 0--5 VDC sesuai unit yang terpasang, sensor tekanan SMC ISE30A-01-D menghasilkan arus 4--20 mA DC, dan sensor aliran SMC PFMB7202-06-C menghasilkan tegangan 1--5 VDC.
 
+
 Hasil pembacaan ditampilkan pada Touch Display 7 inci melalui antarmuka DSI. Catu daya 24 VDC memasok perangkat pengukuran dan buzzer, sedangkan catu daya 5 VDC digunakan khusus untuk Raspberry Pi. Saat alarm aktif, Raspberry Pi mengendalikan relay melalui GPIO untuk menyambungkan suplai 24 VDC ke buzzer, dan pembaca RFID USB menerima identitas kartu teknisi untuk penanganan peringatan. Ringkasan perangkat keras beserta spesifikasinya tercantum pada Tabel~\ref{tab:draft-3-1}.
 
+
 \input{assets/diagrams/monitoring}
+\Needspace{.85\textheight}
 
 \begin{longtblr}[caption={Komponen utama dan fungsi sistem monitoring mesin cutting},label={tab:draft-3-1}]{colspec={Q[0.4,l] X[1.4,l] X[2,l] X[2,l]}, rowhead=1, cells={valign=t}, row{1}={font=\bfseries,bg=gray!15}, colsep=3pt}
 No. & Komponen & Spesifikasi & Fungsi \\
@@ -84,7 +87,10 @@ Setiap transduser arus hanya mengukur satu fasa, sehingga pengukuran tiga fasa m
 
 Transduser pada Gambar~\ref{fig:draft-3-5} merupakan jenis keluaran 4--20 mA dengan rentang masukan AC 0--20 A dan catu daya 24 VDC (4 mA untuk 0 A dan 20 mA untuk 20 A). Pada jenis 0--5 V, 0 V menyatakan arus nol dan 5 V menyatakan batas atas rentang ukur unit terkait. Aplikasi mengonversinya dengan \(I_{\mathrm{fasa}}=(I_{\mathrm{out}}-4)\times I_{\mathrm{maks}}/16\) untuk 4--20 mA dan \(I_{\mathrm{fasa}}=V_{\mathrm{out}}\times I_{\mathrm{maks}}/5\) untuk 0--5 V, di mana \(I_{\mathrm{out}}\) dalam mA, \(V_{\mathrm{out}}\) dalam volt, serta \(I_{\mathrm{maks}}\) dan \(I_{\mathrm{fasa}}\) dalam ampere. Pemetaan kanal tetap membedakan fasa R, S, dan T pada HMI.
 
+\begingroup
+\setlength{\BatasTinggiGambar}{2.7cm}
 \GambarLaporan{assets/gambar/gambar-4-05.jpg}{Transduser Arus Satu Fasa}{fig:draft-3-5}{}
+\endgroup
 
 \Needspace{3cm}
 \subsubsection{Sensor Tekanan SMC ISE30A-01-D}
@@ -563,7 +569,10 @@ Jika batas terlampaui, buzzer berbunyi dan LED menyala merah, sedangkan kondisi 
 Pembaca Wiegand mengirim pulsa D0 dan D1 yang disusun aplikasi menjadi frame 26 atau 32 bit. Saat kartu terdaftar terbaca, Raspberry Pi langsung meredam buzzer tanpa menunggu balasan server, lalu mengirim konfirmasi penanganan ke server untuk panel aktif pada node tersebut. Pada mode pendaftaran kartu (Gambar~\ref{fig:panel-enroll}), server menerima ID kartu yang ditempelkan, menyimpan nama pemegangnya, dan mengirim pembaruan daftar kartu ke node.
 
 % Dokumentasi yang diperlukan: Tangkapan layar proses pendaftaran atau konfirmasi kartu pada dashboard; identitas pribadi disamarkan.
+\begingroup
+\setlength{\BatasTinggiGambar}{3cm}
 \GambarLaporan{assets/gambar/panel-06-enroll.png}{Pendaftaran kartu RFID melalui dashboard panel}{fig:panel-enroll}{}
+\endgroup
 
 \subsubsection{Dashboard server dan pengelolaan data}
 
@@ -600,7 +609,10 @@ Statistik harian (\textit{summary}) menyimpan satu baris per hari untuk tiap pan
 Di antarmuka web, rekap tersebut ditampilkan pada halaman \textit{Summary} (Gambar~\ref{fig:panel-statistics}) dan detail \textit{Summary} (Gambar~\ref{fig:panel-summary-detail}). Halaman \textit{Summary} menampilkan pilihan bulan, \textit{Fleet Status Index} untuk sembilan kelompok parameter (\textit{Voltage LL}, \textit{Voltage LN}, \textit{Current}, \textit{Bal V LL}, \textit{Bal V LN}, \textit{Bal I}, \textit{Power Factor}, \textit{Frequency}, dan \textit{Temperature}), serta kartu kepatuhan tiap panel lengkap dengan jumlah sampel dan energi bulanan. Halaman detail \textit{Summary} menampilkan ringkasan bulanan (\textit{Monthly Samples}, \textit{Monthly Energy}, \textit{Monthly Alarms}), grafik tren harian (\textit{Daily Parameter Trends}) dengan garis batas minimum dan maksimum, grafik batang konsumsi energi harian (\textit{Daily Energy Consumption}), dan daftar frekuensi alarm. Data pengukuran juga dapat diekspor ke XLSX atau CSV hingga 10000 rekaman per unduhan (Gambar~\ref{fig:panel-export}).
 
 % Tangkapan layar halaman Summary dan Detail Summary panel.
+\begingroup
+\setlength{\BatasTinggiGambar}{2.8cm}
 \GambarLaporan{assets/gambar/panel-12-summary.jpg}{Halaman Summary dan indeks status parameter panel}{fig:panel-statistics}{}
+\endgroup
 
 \begin{figure}[H]
   \centering
