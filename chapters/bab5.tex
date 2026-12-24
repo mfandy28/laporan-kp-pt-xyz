@@ -25,7 +25,11 @@ Berdasarkan pelaksanaan kerja praktik dan pembahasan sistem monitoring mesin cut
 
 \item Sistem monitoring panel sudah dipasang pada satu Raspberry Pi untuk empat panel di Power Room menggunakan modul MAX3485 pada bus RS485. Aplikasi membaca meter PM2120 dan sensor THM30MD, memeriksa batas alarm di node, menerima kartu RFID Wiegand beserta kendali buzzer dan LED bawaan, serta mengirim data ke dashboard Django lewat MQTT.
 
+\item Data pemantauan dari sistem mesin cutting maupun panel listrik dapat mengisi item pengukuran pada \textit{check sheet} server secara otomatis sesuai format masing-masing, menggantikan pencatatan manual sekaligus mendukung pemantauan dan analisis tren melalui web server.
+
 \item Sistem cutting dan panel berjalan pada aplikasi serta basis data terpisah. Untuk perluasan panel ke blok lain, hal yang masih perlu diselaraskan adalah pemisahan topik perintah per node, kesamaan nama variabel alarm ketidakseimbangan tegangan, batas faktor daya, pemeriksaan kartu RFID antara node dan server, serta penambahan antrean data offline di node.
+
+\item Berdasarkan evaluasi terhadap satu orang teknisi PIC \textit{Power Room} pada enam aspek operasional sistem monitoring panel, diperoleh skor total 27 dari 30 atau rata-rata 4,50 dari 5,00 (90\%), yang menunjukkan penerimaan pengguna pada kategori baik hingga sangat baik.
 
 % DOCX block 607
 \end{enumerate}

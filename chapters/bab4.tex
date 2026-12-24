@@ -214,7 +214,7 @@ Sistem monitoring mesin cutting dan panel listrik sama-sama mengirim data ke ser
 
 \subsubsection{Pengembangan aplikasi dashboard server}
 
-Dashboard server mesin cutting dibangun menggunakan Django dengan SQLite sebagai basis data bawaan dan opsi PostgreSQL melalui pengaturan lingkungan. Proses penerima MQTT berjalan terpisah dari layanan web Django agar penerimaan data tidak bergantung pada halaman yang sedang dibuka. Halaman pemantauan memakai Chart.js untuk menyajikan ringkasan mesin, grafik suhu motor, arus R/S/T, tekanan udara, laju aliran udara, serta grafik siklus aliran, dengan pembaruan sekitar 30 detik sekali melalui API dan penyajian waktu dalam WIB.
+Dashboard server mesin cutting dibangun menggunakan Django dengan SQLite sebagai basis data bawaan dan opsi PostgreSQL melalui pengaturan lingkungan. Proses penerima MQTT berjalan terpisah dari layanan web Django agar penerimaan data tidak bergantung pada halaman yang sedang dibuka. Halaman pemantauan memakai Chart.js untuk menyajikan ringkasan mesin, grafik suhu motor, arus R/S/T, tekanan udara, laju aliran udara, serta grafik siklus aliran, dengan pembaruan sekitar 30 detik sekali melalui API dan penyajian waktu dalam WIB. Selain menyajikan pemantauan di halaman web, data hasil pemantauan mesin cutting juga terhubung untuk mengisi item pengukuran pada \textit{check sheet} server secara otomatis sesuai format pemeriksaannya.
 
 Dashboard memisahkan status koneksi dan usia data agar rekaman lama yang baru tersinkronisasi tidak dianggap sebagai pembacaan baru, serta menyediakan ekspor Excel dan CSV. Di sisi akses, halaman pemantauan dan unduhan data dapat dibuka tanpa login pada konfigurasi bawaan, sedangkan perubahan identitas mesin, batas sensor, modul, dan kanal memerlukan akun pengguna sesuai kebijakan jaringan perusahaan.
 
@@ -604,7 +604,7 @@ Dashboard menyediakan halaman utama (Gambar~\ref{fig:panel-dashboard}), detail p
 
 Konsumsi energi bulanan dihitung dari selisih energi terbaru terhadap rekaman awal bulan atau nilai energi awal panel, dengan selisih negatif dinolkan. Ketidakseimbangan fasa dihitung dengan rumus $100|x-\bar{x}|/\bar{x}$ dari nilai rata-rata dan masukan yang positif. Untuk faktor daya, server menampilkan nilai beserta jenis lagging atau leading mengikuti konvensi meter \citep{schneiderpm2100}, meskipun cara baca nilai negatif dan batas leading antara program node dan server masih berbeda.
 
-Statistik harian (\textit{summary}) menyimpan satu baris per hari untuk tiap panel, berisi jumlah sampel, nilai minimum/maksimum beserta waktunya, rata-rata, dan persentase sampel yang memenuhi batas. Layanan pembersihan berkala menghapus data pengukuran dan sampel faktor daya setelah 1 bulan (30 hari), alarm nonaktif setelah 30 hari (serta seluruh alarm di atas 60 hari), dan mempertahankan ringkasan harian hingga 12 bulan (365 hari) sebelum dihapus.
+Statistik harian (\textit{summary}) menyimpan satu baris per hari untuk tiap panel, berisi jumlah sampel, nilai minimum/maksimum beserta waktunya, rata-rata, dan persentase sampel yang memenuhi batas. Dari pengolahan program \textit{summary} tersebut, nilai rata-rata serta nilai tertinggi pengukuran dikirim untuk mengisi otomatis item ukur pada \textit{check sheet} server setiap pukul 08.00. Layanan pembersihan berkala menghapus data pengukuran dan sampel faktor daya setelah 1 bulan (30 hari), alarm nonaktif setelah 30 hari (serta seluruh alarm di atas 60 hari), dan mempertahankan ringkasan harian hingga 12 bulan (365 hari) sebelum dihapus.
 
 Di antarmuka web, rekap tersebut ditampilkan pada halaman \textit{Summary} (Gambar~\ref{fig:panel-statistics}) dan detail \textit{Summary} (Gambar~\ref{fig:panel-summary-detail}). Halaman \textit{Summary} menampilkan pilihan bulan, \textit{Fleet Status Index} untuk sembilan kelompok parameter (\textit{Voltage LL}, \textit{Voltage LN}, \textit{Current}, \textit{Bal V LL}, \textit{Bal V LN}, \textit{Bal I}, \textit{Power Factor}, \textit{Frequency}, dan \textit{Temperature}), serta kartu kepatuhan tiap panel lengkap dengan jumlah sampel dan energi bulanan. Halaman detail \textit{Summary} menampilkan ringkasan bulanan (\textit{Monthly Samples}, \textit{Monthly Energy}, \textit{Monthly Alarms}), grafik tren harian (\textit{Daily Parameter Trends}) dengan garis batas minimum dan maksimum, grafik batang konsumsi energi harian (\textit{Daily Energy Consumption}), dan daftar frekuensi alarm. Data pengukuran juga dapat diekspor ke XLSX atau CSV hingga 10000 rekaman per unduhan (Gambar~\ref{fig:panel-export}).
 
@@ -642,13 +642,48 @@ Dari penelusuran kode node dan server, masih ada beberapa bagian yang perlu dise
 
 Di sisi autentikasi dan ketahanan data, alur server masih memproses konfirmasi alarm tanpa menghentikan kartu yang tidak terdaftar, berbeda dari pemeriksaan di node. Terdapat pula perbedaan batas faktor daya leading antara konfigurasi node (0,90) dengan nilai bawaan server (0,95). Selain itu, node belum memiliki antrean lokal sehingga sampel saat koneksi MQTT terputus belum tersimpan untuk dikirim ulang.
 
-\begin{figure}[!htbp]
+\Needspace{6.5cm}
+\subsubsection{Perbandingan Sebelum dan Sesudah Implementasi}
+
+\begin{figure}[H]
   \centering
   \includegraphics[trim={160bp 580bp 160bp 410bp},clip,height=4.5cm]{assets/gambar/panel-14-power-room-privasi.png}\hspace{0.35cm}%
   \includegraphics[trim={230bp 620bp 108bp 325bp},clip,height=4.5cm]{assets/gambar/panel-14-power-room-interior-privasi.png}
   \caption{Implementasi perangkat monitoring pada panel yang berada di power room}
   \label{fig:panel-power-room}
 \end{figure}
+
+Pengembangan sistem monitoring panel mengubah proses pemeriksaan harian pada dashboard \textit{check sheet}. Sebelumnya, untuk melihat kondisi panel listrik, teknisi harus mendatangi Power Room dan melihat langsung ke panel. Pengecekan hanya dilakukan satu kali sehari saat jadwal patroli tanpa indikator alarm otomatis, seluruh 22 item pada \textit{check sheet} server diisi manual, dan data yang masuk hanya berupa nilai sesaat (sekali lihat) sehingga analisis tren menjadi sulit karena harus melihat deretan angka harian pada \textit{check sheet} satu per satu.
+
+Setelah sistem diterapkan, pemantauan kondisi panel dapat dilihat langsung melalui web server (Gambar~\ref{fig:panel-dashboard} dan Gambar~\ref{fig:panel-detail}) tanpa harus melihat ke panel secara langsung, dengan pengecekan otomatis setiap 5 menit yang dilengkapi indikator alarm lokal (buzzer/LED di node) dan daftar alarm di dashboard (Gambar~\ref{fig:panel-alarms}). Sistem terhubung langsung melalui program \textit{summary} untuk mengisi otomatis item pengukuran PM2120 dan THM30MD ke \textit{check sheet} server setiap pukul 08.00 dengan nilai rata-rata serta nilai tertinggi hasil pembacaan berkala, sementara item visual dan lampu indikator tetap diisi manual. Selain itu, tersedia halaman \textit{Summary} bulanan di web server yang bertahan hingga satu tahun atau 12 bulan (Gambar~\ref{fig:panel-statistics} dan Gambar~\ref{fig:panel-summary-detail}) untuk memudahkan analisis tren parameter, konsumsi energi, dan frekuensi alarm. Ringkasan perbandingan tersebut disajikan pada Tabel~\ref{tab:panel-before-after}.
+
+\Needspace{4.5cm}
+\begin{longtblr}[caption={Perbandingan kondisi sebelum dan sesudah implementasi monitoring panel},label={tab:panel-before-after}]{colspec={X[1.2,l] X[1.9,l] X[1.9,l]},rowhead=1,cells={valign=t},row{1}={font=\bfseries,bg=gray!15},colsep=3pt}
+Aspek & Sebelum (\textit{Before}) & Sesudah (\textit{After}) \\
+Akses pemantauan panel & Teknisi harus datang dan melihat langsung ke panel di Power Room untuk mengetahui kondisi ukur. & Pemantauan parameter dan status panel dapat dilihat langsung lewat web server tanpa perlu melihat ke panel. \\
+Pengisian \textit{check sheet} server & Item tegangan, arus, faktor daya, dan suhu diinput manual oleh teknisi saat patroli. & Item pengukuran dari PM2120 dan THM30MD terisi otomatis ke \textit{check sheet} server setiap pukul 08.00 namun item visual dan indikator tetap manual. \\
+Frekuensi pengecekan dan alarm & Pengecekan dilakukan satu kali sehari tanpa indikator alarm otomatis di antara jadwal patroli. & Pengecekan berjalan otomatis tiap 5 menit dilengkapi indikator alarm buzzer/LED di node dan status alarm pada dashboard. \\
+Nilai pengukuran pada \textit{check sheet} & Data yang dicatat hanya berupa nilai sesaat (sekali lihat) saat petugas membaca meter di panel. & Data yang dimasukkan mencakup nilai rata-rata dan nilai tertinggi hasil pembacaan berkala sehingga puncak beban ikut terekam. \\
+Rekap dan analisis histori & Analisis tren sulit dilakukan karena harus melihat deretan angka harian langsung dari tabel \textit{check sheet}. & Tersedia fitur \textit{Summary} bulanan pada web server dengan masa simpan 1 tahun (12 bulan) untuk analisis tren, energi, dan alarm. \\
+\end{longtblr}
+
+\subsubsection{Evaluasi Penerimaan dan Umpan Balik Teknisi PIC Power Room}
+
+Karena akses langsung ke area \textit{Power Room} dan pengisian rutin \textit{check sheet} panel listrik dibatasi pada petugas berwenang, evaluasi penerimaan sistem dilakukan melalui penilaian terstruktur serta wawancara singkat bersama satu orang teknisi selaku \textit{Person in Charge} (PIC) \textit{Power Room}. Penilaian mencakup enam aspek operasional menggunakan skala 1 sampai 5 (1 = sangat kurang, 2 = kurang, 3 = cukup, 4 = baik, 5 = sangat baik), sebagaimana disajikan pada Tabel~\ref{tab:panel-kepuasan-pic}.
+
+\Needspace{4.8cm}
+\begin{longtblr}[caption={Hasil penilaian teknisi PIC Power Room terhadap sistem monitoring panel},label={tab:panel-kepuasan-pic}]{colspec={X[2.6,l] X[0.8,c] X[0.8,c] X[1.0,c]},rowhead=1,cells={valign=t},row{1}={font=\bfseries,bg=gray!15},row{8}={font=\bfseries,bg=gray!10},colsep=3pt}
+Aspek yang Dinilai & Skor (1--5) & Persentase & Kategori \\
+Kemudahan tampilan dan penggunaan dashboard & 5 & 100\% & Sangat Baik \\
+Kesesuaian angka dashboard dengan meter di panel & 5 & 100\% & Sangat Baik \\
+Kejelasan alarm (buzzer/LED/dashboard) dan penanganannya & 4 & 80\% & Baik \\
+Kemudahan pengisian otomatis \textit{check sheet} & 4 & 80\% & Baik \\
+Manfaat halaman \textit{Summary} bulanan dan ekspor XLSX/CSV & 5 & 100\% & Sangat Baik \\
+Kepuasan keseluruhan dan kelayakan penerapan di blok panel lain & 4 & 80\% & Baik \\
+Rata-rata Keseluruhan (Total 27/30) & 4,50 & 90\% & Sangat Baik \\
+\end{longtblr}
+
+Berdasarkan hasil penilaian pada Tabel~\ref{tab:panel-kepuasan-pic}, teknisi PIC \textit{Power Room} memberikan skor total 27 dari 30 atau rata-rata 4,50 dari 5,00 (90\%). Nilai tertinggi (skor 5) diperoleh pada kemudahan tampilan serta penggunaan dashboard, kesesuaian pembacaan data dengan meter fisik di panel, serta manfaat fitur \textit{Summary} bulanan dan ekspor XLSX/CSV. Sementara itu, kejelasan alarm beserta penanganannya, kemudahan pengisian otomatis \textit{check sheet}, serta kepuasan keseluruhan dan kelayakan penerapan di blok panel lain memperoleh skor 4 (baik).
 
 % ============================================================
 % 4.3 PENYUSUNAN LAPORAN HASIL PEKERJAAN
