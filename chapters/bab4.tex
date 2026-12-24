@@ -326,6 +326,40 @@ No. & Fungsi yang diuji & Kriteria keberhasilan & Hasil yang dilaporkan \\
   {Halaman pada Gambar~\ref{fig:cutting-web-penerapan} memisahkan tindakan untuk mengubah ID modul, mode masukan kanal, dan pengaturan sensor. Draf disimpan di server terlebih dahulu. Setelah pengguna memilih tindakan penerapan, dashboard menunggu konfirmasi dari Raspberry Pi.}
 \endgroup
 
+\subsection{Perbandingan Kondisi Sebelum dan Sesudah Implementasi}
+
+Sebelum sistem monitoring dipasang, teknisi memeriksa kondisi mesin cutting secara langsung satu kali sehari pada jadwal patroli dan mengisi \textit{check sheet} secara manual. Nilai yang dicatat merupakan hasil pengamatan saat petugas berada di mesin. Setelah sistem diterapkan, Raspberry Pi membaca sensor secara berkala, menampilkan nilai pada HMI, dan mengirimkannya ke dashboard server. Rekap sensor juga digunakan untuk mengisi item pengukuran yang didukung pada \textit{check sheet}. Perubahan alur kerja tersebut dirangkum pada Tabel~\ref{tab:cutting-sebelum-sesudah}.
+
+\begin{longtblr}[caption={Perbandingan kondisi sebelum dan sesudah implementasi monitoring mesin cutting},label={tab:cutting-sebelum-sesudah}]{colspec={X[1.2,l] X[1.9,l] X[1.9,l]},rowhead=1,cells={valign=t},row{1}={font=\bfseries,bg=gray!15},colsep=3pt}
+Aspek & Sebelum (\textit{Before}) & Sesudah (\textit{After}) \\
+Akses pemantauan mesin & Teknisi perlu mendatangi mesin untuk membaca kondisi pengukuran. & Nilai dan grafik dapat dilihat pada HMI di mesin serta dashboard server melalui jaringan. \\
+Pengisian \textit{check sheet} server & Item pemeriksaan diisi manual oleh teknisi saat patroli. & Rekap sensor dijadwalkan pukul 08.00 dan memuat tiga hasil pengukuran: suhu motor conveyor tertinggi, puncak aliran udara, dan puncak tekanan udara. Item yang sesuai dengan format \textit{check sheet} diisi otomatis; pemeriksaan visual tetap manual. \\
+Frekuensi pengecekan dan alarm & Pemeriksaan dilakukan satu kali sehari saat patroli, tanpa pemeriksaan batas otomatis oleh sistem monitoring. & Sensor dibaca tiap 3 detik secara nominal. Alarm muncul setelah tiga sampel berturut-turut melewati batas yang diatur. \\
+Nilai pengukuran yang direkap & Nilai dicatat saat teknisi melakukan pemeriksaan langsung. & Rekap memakai nilai tertinggi suhu motor conveyor, aliran udara, dan tekanan udara dalam periode pembacaan, bukan nilai sesaat saat teknisi datang. \\
+Rekap dan analisis histori & Riwayat perlu ditelusuri dari isian pemeriksaan manual. & Ringkasan pengukuran disimpan tiap 60 detik dan dapat ditelusuri melalui HMI serta dashboard server. \\
+\end{longtblr}
+
+Dengan interval tersebut, program dapat menjalankan 20 siklus baca per menit dan menyimpan hingga 1.440 ringkasan per 24 jam jika sistem berjalan terus-menerus. Sebelum implementasi, pencatatan dilakukan saat pemeriksaan manual; sesudahnya, tiga parameter sensor direkap setiap hari untuk mendukung pengisian \textit{check sheet}. Angka 20 dan 1.440 merupakan perhitungan dari pengaturan program, bukan hasil pengukuran kinerja di lapangan. Waktu kerja teknisi yang dihemat belum diukur.
+
+\subsection{Penilaian Pengguna Sistem Monitoring Mesin Cutting}
+
+Hasil penilaian dari teknisi mesin cutting terhadap HMI dan dashboard server dirangkum pada Tabel~\ref{tab:cutting-kepuasan-pengguna}. Penilaian mencakup tujuh aspek dengan skala 1 sampai 5, yaitu 1 = sangat kurang, 2 = kurang, 3 = cukup, 4 = baik, dan 5 = sangat baik.
+
+\Needspace{4.8cm}
+\begin{longtblr}[caption={Penilaian teknisi Maintenance terhadap sistem monitoring mesin cutting},label={tab:cutting-kepuasan-pengguna}]{colspec={X[2.6,l] X[0.8,c] X[0.8,c] X[1.0,c]},rowhead=1,cells={valign=t},row{1}={font=\bfseries,bg=gray!15},row{9}={font=\bfseries,bg=gray!10},colsep=3pt}
+Aspek yang dinilai & Skor (1--5) & Persentase & Kategori \\
+Nilai sensor, kualitas data, dan status koneksi mudah dipahami & 5 & 100\% & Sangat Baik \\
+Grafik, rentang waktu, riwayat, dan unduh Excel membantu pemeriksaan & 4 & 80\% & Baik \\
+Batas sensor, alarm, dan riwayat alarm mudah dipahami & 5 & 100\% & Sangat Baik \\
+Menu modul dan sensor membantu memeriksa konfigurasi & 4 & 80\% & Baik \\
+RFID dan aktivitas Maintenance membantu menelusuri tindakan & 5 & 100\% & Sangat Baik \\
+Sistem membantu pekerjaan pemeriksaan mesin cutting & 4 & 80\% & Baik \\
+Pengisian otomatis item sensor pada \textit{check sheet} harian membantu pemeriksaan & 4 & 80\% & Baik \\
+Rata-rata keseluruhan (total 31/35) & 4,43 & 88,57\% & Sangat Baik \\
+\end{longtblr}
+
+Total penilaian adalah 31 dari nilai maksimum 35, dengan rata-rata 4,43 dari 5,00 atau 88,57\%. Teknisi menyebut pemantauan sensor dan grafik melalui HMI serta dashboard, riwayat alarm, kartu RFID, dan pengisian otomatis item sensor pada \textit{check sheet} harian sebagai fitur yang paling membantu.
+
 % ============================================================
 % 4.2 SISTEM MONITORING PANEL LISTRIK
 % ============================================================
@@ -334,15 +368,15 @@ No. & Fungsi yang diuji & Kriteria keberhasilan & Hasil yang dilaporkan \\
 
 Monitoring panel listrik dikerjakan oleh Muhammad Fadhil Abdillah untuk memantau besaran listrik serta suhu dan kelembaban panel di area Power Room. Di lokasi tersebut, satu Raspberry Pi melayani empat panel yang berdekatan lewat modul MAX3485 pada bus RS485. Untuk pengembangan selanjutnya, sistem dirancang memakai satu node monitoring pada tiap blok panel.
 
+Pola hubungan perangkat ditunjukkan pada Gambar~\ref{fig:panel-arsitektur}. Tiap node terdiri atas satu Raspberry Pi, antarmuka RS485, serta pembaca RFID Wiegand dengan buzzer dan LED terintegrasi. Meter dan sensor pada keempat panel diakses bergantian melalui alamat Modbus.
+
+\input{assets/diagrams/panel-monitoring}
+
 \subsection{Kebutuhan dan Arsitektur Satu Blok Satu Node}
 
 Setiap panel perlu dipantau parameter listrik, pemakaian energi, serta suhu dan kelembaban ruang dalamnya secara terpisah. Raspberry Pi pada tiap blok bertugas mengumpulkan data, memeriksa batas alarm, dan memicu peringatan lokal, sedangkan server dashboard menangani tampilan multi-panel, riwayat, ringkasan statistik, dan pengaturan.
 
 Sistem membaca besaran listrik dari meter Schneider Electric PM2120 (termasuk seri EasyLogic PM2100 \citep{schneiderpm2100}) serta suhu dan kelembaban dari sensor THM30MD lewat protokol Modbus RTU. Berbeda dengan sistem cutting yang memakai konverter USB--RS485 dan modul input analog, sistem panel memakai modul MAX3485 yang terhubung langsung ke UART Raspberry Pi.
-
-Pola hubungan perangkat ditunjukkan pada Gambar~\ref{fig:panel-arsitektur}. Tiap node terdiri atas satu Raspberry Pi, antarmuka RS485, serta pembaca RFID Wiegand dengan buzzer dan LED terintegrasi. Meter dan sensor pada keempat panel diakses bergantian melalui alamat Modbus.
-
-\input{assets/diagrams/panel-monitoring}
 
 Untuk komunikasi ke server, node terhubung lewat Ethernet dan switch hub ke broker MQTT serta dashboard. Mengikuti ketentuan infrastruktur jaringan yang sama seperti pada sistem cutting, node Power Room tidak menggunakan mikrokontroler yang terhubung langsung ke switch hub maupun protokol HTTP dan Modbus TCP, sehingga pembacaan PM2120 dan THM30MD dijalankan melalui bus serial RS485 dengan Modbus RTU pada Raspberry Pi lalu dikirim ke server melalui MQTT.
 

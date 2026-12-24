@@ -1,0 +1,108 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[indonesian]{babel}
+\usepackage[margin=2cm]{geometry}
+\usepackage{tabularx,array,amssymb,amsmath}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\pilihan}{\(\square\)}
+\begin{document}
+\begin{center}
+  {\bfseries\large FORMULIR PENILAIAN PENGGUNA\\
+  SISTEM MONITORING MESIN CUTTING}
+\end{center}
+
+Formulir ini diisi oleh teknisi Maintenance setelah mencoba HMI pada mesin
+cutting dan dashboard server. Beri satu tanda pada setiap baris. Skala:
+1 = sangat kurang, 2 = kurang, 3 = cukup, 4 = baik, 5 = sangat baik.
+
+\vspace{4mm}
+Tanggal penilaian: \rule{4.5cm}{0.4pt}\\[3mm]
+Nama/inisial responden: \rule{7.5cm}{0.4pt}\\[3mm]
+Jabatan/unit kerja: \rule{10cm}{0.4pt}
+
+\vspace{5mm}
+\renewcommand{\arraystretch}{1.8}
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}X|*{5}{>{\centering\arraybackslash}p{0.8cm}|}}
+\hline
+Aspek yang dinilai & 1 & 2 & 3 & 4 & 5 \\
+\hline
+Nilai sensor, kualitas data, dan status koneksi pada HMI serta dashboard mudah dipahami & \pilihan & \pilihan & \pilihan & \pilihan & \pilihan \\
+\hline
+Grafik, pilihan rentang waktu, tabel riwayat, dan unduh Excel membantu menelusuri kondisi mesin & \pilihan & \pilihan & \pilihan & \pilihan & \pilihan \\
+\hline
+Informasi batas sensor, alarm, dan riwayat alarm mudah dipahami & \pilihan & \pilihan & \pilihan & \pilihan & \pilihan \\
+\hline
+Menu modul dan sensor memudahkan pemeriksaan konfigurasi perangkat & \pilihan & \pilihan & \pilihan & \pilihan & \pilihan \\
+\hline
+Menu kartu RFID dan aktivitas Maintenance membantu penelusuran tindakan petugas & \pilihan & \pilihan & \pilihan & \pilihan & \pilihan \\
+\hline
+Secara keseluruhan, sistem membantu pekerjaan pemeriksaan mesin cutting & \pilihan & \pilihan & \pilihan & \pilihan & \pilihan \\
+\hline
+Pengisian otomatis item sensor pada \textit{check sheet} harian membantu pemeriksaan & \pilihan & \pilihan & \pilihan & \pilihan & \pilihan \\
+\hline
+\end{tabularx}
+
+\vspace{6mm}
+Fitur yang paling membantu: \\[5mm]
+\rule{\linewidth}{0.4pt}\\[6mm]
+Kendala atau saran perbaikan: \\[5mm]
+\rule{\linewidth}{0.4pt}\\[5mm]
+\rule{\linewidth}{0.4pt}
+
+\vfill
+\begin{flushright}
+Responden,\\[16mm]
+\rule{5cm}{0.4pt}
+\end{flushright}
+
+\newpage
+\begin{center}
+  {\bfseries\large LEMBAR PENGUKURAN WAKTU PEMERIKSAAN\\
+  MESIN CUTTING}
+\end{center}
+
+Lembar ini digunakan untuk mengukur waktu memperoleh nilai suhu motor,
+arus R/S/T, tekanan udara, dan aliran udara. Bandingkan tugas yang sama:
+membaca langsung di mesin (cara sebelumnya) dan membaca melalui HMI.
+Catat hanya parameter yang memang tersedia pada mesin yang diuji.
+Pemeriksaan dilakukan oleh personel berwenang tanpa mengubah pengawatan
+atau menonaktifkan sistem.
+
+\vspace{4mm}
+Tanggal: \rule{4cm}{0.4pt}\\[3mm]
+Lokasi/mesin: \rule{8cm}{0.4pt}\\[3mm]
+Parameter yang tersedia: \rule{9cm}{0.4pt}
+
+\vspace{5mm}
+Mulai pengukuran saat petugas siap membaca; hentikan saat seluruh nilai
+yang ditetapkan selesai diperoleh. Gunakan stopwatch yang sama untuk
+kedua cara.
+
+\vspace{4mm}
+\begin{tabularx}{\linewidth}{|c|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+Percobaan & Cara langsung (detik) & Melalui HMI (detik) & Catatan kondisi \\
+\hline
+1 & & & \\[9mm]\hline
+2 & & & \\[9mm]\hline
+3 & & & \\[9mm]\hline
+4 & & & \\[9mm]\hline
+5 & & & \\[9mm]\hline
+\end{tabularx}
+
+\vspace{6mm}
+Rata-rata waktu cara langsung: \rule{3cm}{0.4pt} detik\\[4mm]
+Rata-rata waktu melalui HMI: \rule{3cm}{0.4pt} detik\\[4mm]
+Pengurangan waktu: \rule{3cm}{0.4pt} detik\\[4mm]
+Persentase pengurangan:
+\(\frac{\text{rata-rata langsung}-\text{rata-rata HMI}}
+{\text{rata-rata langsung}}\times 100\%\)
+= \rule{3cm}{0.4pt}\%.
+
+\vspace{12mm}
+\begin{flushright}
+Pengukur,\\[16mm]
+\rule{5cm}{0.4pt}
+\end{flushright}
+\end{document}

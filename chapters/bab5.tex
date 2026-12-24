@@ -21,15 +21,15 @@ Berdasarkan pelaksanaan kerja praktik dan pembahasan sistem monitoring mesin cut
 \item Komunikasi MQTT mengintegrasikan data pada sisi mesin dengan dashboard server berbasis Django untuk pemantauan terpusat dan penelusuran riwayat.
 
 % DOCX block 606
-\item Evaluasi fungsional pada mesin cutting mencakup pembacaan sensor, tampilan HMI, penyimpanan riwayat, alarm dan RFID, pengiriman MQTT, serta penerimaan data di dashboard server.
+\item Evaluasi fungsional pada mesin cutting mencakup pembacaan sensor, tampilan HMI, penyimpanan riwayat, alarm dan RFID, pengiriman MQTT, serta penerimaan data di dashboard server. Dibanding pemeriksaan langsung sebelumnya, konfigurasi baru menjadwalkan pembacaan setiap 3 detik dan menyimpan ringkasan setiap 60 detik. Angka tersebut merupakan interval program, bukan hasil pengukuran waktu kerja petugas.
 
 \item Sistem monitoring panel sudah dipasang pada satu Raspberry Pi untuk empat panel di Power Room menggunakan modul MAX3485 pada bus RS485. Aplikasi membaca meter PM2120 dan sensor THM30MD, memeriksa batas alarm di node, menerima kartu RFID Wiegand beserta kendali buzzer dan LED bawaan, serta mengirim data ke dashboard Django lewat MQTT.
 
-\item Data pemantauan dari sistem mesin cutting maupun panel listrik dapat mengisi item pengukuran pada \textit{check sheet} server secara otomatis sesuai format masing-masing, menggantikan pencatatan manual sekaligus mendukung pemantauan dan analisis tren melalui web server.
+\item Data pemantauan dari sistem mesin cutting maupun panel listrik dapat mengisi item pengukuran tertentu pada \textit{check sheet} server secara otomatis sesuai format masing-masing. Pemeriksaan visual tetap dilakukan secara manual, sedangkan data sensor dapat dipantau dan ditelusuri melalui web server.
 
 \item Sistem cutting dan panel berjalan pada aplikasi serta basis data terpisah. Untuk perluasan panel ke blok lain, hal yang masih perlu diselaraskan adalah pemisahan topik perintah per node, kesamaan nama variabel alarm ketidakseimbangan tegangan, batas faktor daya, pemeriksaan kartu RFID antara node dan server, serta penambahan antrean data offline di node.
 
-\item Berdasarkan evaluasi terhadap satu orang teknisi PIC \textit{Power Room} pada enam aspek operasional sistem monitoring panel, diperoleh skor total 27 dari 30 atau rata-rata 4,50 dari 5,00 (90\%), yang menunjukkan penerimaan pengguna pada kategori baik hingga sangat baik.
+\item Penilaian satu teknisi Maintenance pada tujuh aspek sistem monitoring mesin cutting menghasilkan skor 31 dari 35 atau rata-rata 4,43 dari 5,00 (88,57\%). Penilaian satu teknisi PIC \textit{Power Room} pada enam aspek sistem monitoring panel menghasilkan skor 27 dari 30 atau rata-rata 4,50 dari 5,00 (90\%).
 
 % DOCX block 607
 \end{enumerate}
